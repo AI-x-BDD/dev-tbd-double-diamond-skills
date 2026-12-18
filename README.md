@@ -1,45 +1,56 @@
-# <repo 名稱>
-
-> 用這份 README 當範例，改成你自己的版本。repo 名稱請當成自己的作品集來命名。各節都可以改寫或刪除，只有文末的官方區塊要保留。
+# dev-tbd-double-diamond-skills
 
 ## 關於這個 repo
 
-我在這個 repo 整理了 <主題> 相關的 skills，用來解決 <開發過程中遇到的問題>。
+我在這個 repo 整理了三支「開發流程」skills：開發前用雙鑽石想清楚、整合時用主幹式開發維持主幹可發布、提交時用慣例式提交寫出可讀的歷史。三支各自可以單獨啟用，也設計成每次開發新功能時依序一起用。
 
-<!-- 範例：我在這個 repo 整理了從撰寫規格到 TDD 實作的 skills，做法來自水球軟體學院《AI x BDD》課程，讓 AI 產出的程式碼能逐條對應回規格。 -->
+每支 skill 都附 `references/`：`official-quotes.md` 是官方原文摘錄，`research.md` 是我整理的研究筆記與來源連結，方便回到原始內容核對。
 
 ## 結構說明
 
 | 路徑 | 內容 |
 |---|---|
 | `.claude/skills/` | Claude Code 格式的 skills |
-| `.agents/skills/` | Codex／.agents 格式的 skills |
+| `.agents/skills/` | Codex／.agents 格式的 skills（與 `.claude/skills/` 內容一致） |
 | `VERSION` | template 版本 |
 
 > 以上路徑是《AI x BDD》課程平台抓取與展示 skills 的固定位置，請勿更名、搬移或刪除。
 
 ## 道館作業
 
-<!-- 若本 repo 不是道館作業，可刪除本節。 -->
+本 repo 用於繳交 **CH1 道館 1-1：立刻組合三支很有幫助的 Skills（git／TBD／雙菱形流程）**：
 
-本 repo 用於繳交 <道館名稱>：
-
-1. 我依《AI x BDD》課程平台道館頁列出的題目與完成條件，完成該館要求的 skills。
-2. 我錄製了一支 3 分鐘內的 demo 影片，呈現 skill 的實際執行過程。
-3. 我在《AI x BDD》課程平台的道館頁貼上本 repo 連結與影片連結，完成繳交。
+1. 我依道館頁的題目，研究 Conventional Commits 1.0.0、Trunk Based Development、Design Council Double Diamond 三個主題，並用 `/skill-creator` 整理成三支 skills。
+2. 我用一個小型記帳 Web App（`expense-tracker`，純 HTML／JS，資料存 localStorage）實際開發了 5 個功能，每個功能前依序啟用三支 skills。
+3. 我錄製了一支 demo 影片，呈現三支 skills 如何一起使用，以及我觀察到的結果與優化空間。
+4. 我在課程平台的道館頁貼上本 repo 連結與影片連結。
 
 ## Skills 與設計想法
 
-以下說明這個 repo 收錄的 skills，以及我設計時的考量。
+### `double-diamond-principle`
 
-<!-- 以下為範例，請替換成你自己的 skill；每個 skill 一則，維持用途／使用時機／設計想法／驗證狀態四項。 -->
+- **用途**：依 Design Council 的 Double Diamond（探索、定義、發展、交付），在動手寫程式前先理解問題、收斂範圍、比較做法並小範圍驗證。
+- **使用時機**：要開發新功能或專案、需求模糊、想「先想清楚再做」、要在多個方案間取捨時。
+- **設計想法**：AI 拿到需求常直接開寫。我把「先問會改變做法的問題、寫出範圍與驗收條件、至少比較兩種做法」寫成固定步驟，並規定取得新資訊要回頭修正前面的判斷。
+- **驗證狀態**：已在 `expense-tracker` 的 5 個功能中實際使用。實測發現「小範圍驗證」常只靠推論、沒有真的做原型，這是優化空間。
 
-### `gherkin-rule-check`
+### `trunk-based-development`
 
-- **用途**：檢查 `.feature` 檔中每個 Scenario 是否只驗證一條規則，列出需要拆分的 Scenario。
-- **使用時機**：寫完規格、交給 AI 產生測試程式碼之前。
-- **設計想法**：一個 Scenario 混入多條規則時，AI 產生的測試容易漏掉其中一條。我先把規則拆開，後續的測試與實作就能逐條對應回規格。
-- **驗證狀態**：已在個人專案中實際使用。
+- **用途**：以主幹式開發原則做分支、整合與發布決策：小步提交、整合前先跑測試、主幹隨時可執行，未完成的長變更用 feature flag 或 branch by abstraction。
+- **使用時機**：開新功能、開分支、合併、推送、發布，或討論 branching 策略時。
+- **設計想法**：單人小專案也需要明確規則，否則 AI 容易留下大而久的分支。我讓 skill 先判斷「直接進主幹」還是「短命分支」，並要求回報整合狀態。
+- **驗證狀態**：已實際使用，但專案沒有遠端，只驗證到本機 `main` 的小步提交與提交前跑測試；feature flag 與 branch by abstraction 沒有用到，**未驗證**。
+
+### `git-conventional-commit`
+
+- **用途**：依 Conventional Commits 1.0.0 撰寫、檢查、拆分 commit message，並標示破壞性變更。
+- **使用時機**：每次要執行 `git commit` 前，或要整理、拆分變更、改寫歷史訊息時。
+- **設計想法**：把「不同意圖拆開提交、type 與簡短描述要對」變成提交前的檢查，而不是事後補救。
+- **驗證狀態**：已實際使用，`expense-tracker` 的 commits 格式皆符合；破壞性變更標示沒有遇到情境，**未驗證**。
+
+## 實際成果
+
+三支 skills 搭配開發的 `expense-tracker` 功能與 commits 紀錄見 `docs/expense-tracker-git-log.md`。
 
 ## 交流
 
